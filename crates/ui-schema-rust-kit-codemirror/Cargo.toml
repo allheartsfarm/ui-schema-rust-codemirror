@@ -1,0 +1,17 @@
+[package]
+name = "ui-schema-rust-kit-codemirror"
+version = "0.1.0"
+edition = "2021"
+description = "Unofficial: UI Schema's @ui-schema/kit-codemirror (bemit), translated to Rust by a pipeline and drawn with egui"
+license = "MIT"
+repository = "https://github.com/allheartsfarm/ui-schema-rust-codemirror"
+documentation = "https://docs.rs/ui-schema-rust-kit-codemirror"
+readme = "README.md"
+keywords = ["json-schema", "forms", "ui-schema", "egui", "code-editor"]
+categories = ["gui"]
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+ui-schema-rust-runtime = { version = "0.1.2", features = ["material3", "code-editor"] }

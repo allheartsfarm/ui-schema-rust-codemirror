@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ui-schema-rust-kit-codemirror",
+    "crates/ui-schema-rust-material-code",
+    "crates/ui-schema-rust-codemirror-demo",
+]

@@ -1,0 +1,46 @@
+{
+ "name": "demoLangSelectable",
+ "from": "react-codemirror@2ff088e packages/demo/src/pages/PageDemoLangSelectable.tsx#schema",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "as_array": {
+    "type": "array",
+    "widget": "CodeSelectable",
+    "format": [
+     "css",
+     "json",
+     "javascript"
+    ],
+    "formatDefault": "css"
+   },
+   "as_object": {
+    "type": "object",
+    "widget": "CodeSelectable",
+    "format": [
+     "css",
+     "json",
+     "javascript"
+    ],
+    "formatDefault": "css"
+   },
+   "readOnly": {
+    "type": "object",
+    "widget": "CodeSelectable",
+    "format": [
+     "css",
+     "json",
+     "javascript"
+    ],
+    "formatDefault": "css",
+    "readOnly": true
+   }
+  }
+ },
+ "data": {
+  "readOnly": {
+   "code": ".h1 {\n    font-size: 1rem;\n    font-weight: 700;\n    border-bottom: 1px solid #fefefe;\n}"
+  }
+ },
+ "showValidity": true
+}

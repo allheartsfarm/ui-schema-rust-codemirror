@@ -1,0 +1,25 @@
+{
+ "name": "languages",
+ "from": "react-codemirror@2ff088e packages/demo/src/components/UISchema.tsx (the languages CustomWidgetCode maps)",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "js": {
+    "type": "string",
+    "widget": "Code",
+    "format": "javascript",
+    "title": "JavaScript"
+   },
+   "html": {
+    "type": "string",
+    "widget": "Code",
+    "format": "html",
+    "title": "HTML"
+   }
+  }
+ },
+ "data": {
+  "js": "const a = 1\nfunction f(x) { return x * 2 }",
+  "html": "<div class=\"a\"><script>let x = 1</script></div>"
+ }
+}

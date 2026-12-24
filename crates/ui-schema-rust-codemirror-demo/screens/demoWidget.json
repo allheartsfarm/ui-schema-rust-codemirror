@@ -1,0 +1,54 @@
+{
+ "name": "demoWidget",
+ "from": "react-codemirror@2ff088e packages/demo/src/pages/PageDemoWidget.tsx#schema",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "plain": {
+    "type": "string",
+    "widget": "Code"
+   },
+   "css_code": {
+    "type": "string",
+    "widget": "Code",
+    "format": "css",
+    "title": "CSS"
+   },
+   "json_code": {
+    "type": "string",
+    "widget": "Code",
+    "format": "json",
+    "title": "JSON"
+   },
+   "json_dense": {
+    "type": "string",
+    "widget": "Code",
+    "format": "json",
+    "title": "JSON [view dense]",
+    "view": {
+     "dense": true
+    }
+   },
+   "no_title": {
+    "type": "string",
+    "widget": "Code",
+    "format": "css",
+    "maxLength": 25,
+    "default": ".h1 {\n    font-size: 1rem;\n    font-weight: 700;\n    border-bottom: 1px solid #fefefe;\n}\n\n.h2 {\n    font-size: 1rem;\n    font-weight: 700;\n    border-bottom: 1px solid #fefefe;\n}\n\n.h3 {\n    font-size: 1rem;\n    font-weight: 700;\n    border-bottom: 1px solid #fefefe;\n}",
+    "view": {
+     "hideTitle": true
+    }
+   },
+   "css_readonly": {
+    "type": "string",
+    "widget": "Code",
+    "format": "css",
+    "readOnly": true
+   }
+  }
+ },
+ "data": {
+  "css_readonly": ".h1 {\n    font-size: 1rem;\n    font-weight: 700;\n    border-bottom: 1px solid #fefefe;\n}"
+ },
+ "showValidity": true
+}
