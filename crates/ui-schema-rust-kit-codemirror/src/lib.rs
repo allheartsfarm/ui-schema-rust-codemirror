@@ -31,6 +31,9 @@ pub use support::{Error, Key, Result, Value};
 pub mod __translated {
     pub use ui_schema_rust_runtime::support::__translated::*;
     pub fn call_process(id: &str, args: &[crate::rt::V]) -> crate::rt::R { crate::register(); ui_schema_rust_runtime::support::__translated::call_process(id, args) }
+    pub fn export_value(id: &str, name: &str) -> crate::rt::R { crate::register(); ui_schema_rust_runtime::support::__translated::export_value(id, name) }
+    pub fn class_value(id: &str) -> crate::rt::R { crate::register(); ui_schema_rust_runtime::support::__translated::class_value(id) }
+    pub fn class_new(id: &str, args: &[crate::rt::V]) -> crate::rt::R { crate::register(); ui_schema_rust_runtime::support::__translated::class_new(id, args) }
 }
 
 
@@ -39,5 +42,5 @@ pub fn register() {
     thread_local! { static DONE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) }; }
     if DONE.with(|d| d.replace(true)) { return; }
 
-    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/kit-codemirror", process: model::process, class: model::class, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
+    ui_schema_rust_runtime::model::register(ui_schema_rust_runtime::model::Model { name: "@ui-schema/kit-codemirror", process: model::process, class: model::class, react_error_handler: model::react_error_handler, live_objects: model::LIVE_OBJECTS, init_library: model::init_library, init_module: model::init_module });
 }

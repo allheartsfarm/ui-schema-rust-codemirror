@@ -23,7 +23,7 @@ pub use ui_schema_rust_material_code::model::*;
 /// CustomCodeMirror (packages/ao-screen-host-cm/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:55#CustomCodeMirror
 pub fn p_ao_screen_host_cm_src_index_CustomCodeMirror(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -63,24 +63,24 @@ pub fn p_ao_screen_host_cm_src_index_CustomCodeMirror(bound: &[V], args: &[V]) -
     let mut v_r_24: V = V::Undef;
     let mut v_r_25: V = V::Undef;
     let mut v_port_26: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("extensions"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("extensions"))?;
     v_extensions = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("dense"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("dense"))?;
     v_dense = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("variant"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("variant"))?;
     v_variant = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("style"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("style"))?;
     v_style = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("classNameContent"))?;
+    v_part_8 = member(v_arg_0, &crate::lit!("classNameContent"))?;
     v_classNameContent = v_part_8.clone();
-    v_part_9 = member(&v_arg_0, &crate::lit!("minHeight"))?;
+    v_part_9 = member(v_arg_0, &crate::lit!("minHeight"))?;
     v_minHeight = v_part_9.clone();
-    v_port_10 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("value"), crate::lit!("extensions"), crate::lit!("dense"), crate::lit!("variant"), crate::lit!("onChange"), crate::lit!("style"), crate::lit!("classNameContent"), crate::lit!("minHeight")])], "")?;
+    v_port_10 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("value"), crate::lit!("extensions"), crate::lit!("dense"), crate::lit!("variant"), crate::lit!("onChange"), crate::lit!("style"), crate::lit!("classNameContent"), crate::lit!("minHeight")])], "")?;
     v_props = v_port_10.clone();
     v_port_11 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_cm_src_index_CustomCodeMirror_lambda_1, vec![v_extensions.clone()], ""), arr(vec![v_extensions.clone()])], "React.useMemo")?;
     v_extensionsAll = v_port_11.clone();
@@ -119,17 +119,17 @@ pub fn p_ao_screen_host_cm_src_index_CustomCodeMirror(bound: &[V], args: &[V]) -
 /// CustomWidgetCode (packages/ao-screen-host-cm/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:94#CustomWidgetCode
 pub fn p_ao_screen_host_cm_src_index_CustomWidgetCode(bound: &[V], args: &[V]) -> R {
-    let mut v_props = arg(args, 0);
+    let v_props = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_format: V = V::Undef;
     let mut v_port_2: V = V::Undef;
     let mut v_extensions: V = V::Undef;
     let mut v_port_3: V = V::Undef;
-    v_port_1 = adapters::port("immutable.get", &[member(&v_props, &crate::lit!("schema"))?, crate::lit!("format")], "props.schema.get")?;
+    v_port_1 = adapters::port("immutable.get", &[member(v_props, &crate::lit!("schema"))?, crate::lit!("format")], "props.schema.get")?;
     v_format = v_port_1.clone();
     v_port_2 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_cm_src_index_CustomWidgetCode_lambda_4, vec![v_format.clone()], ""), arr(vec![v_format.clone()])], "React.useMemo")?;
     v_extensions = v_port_2.clone();
-    v_port_3 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetCode_WidgetCode, vec![], "WidgetCode"), p_WidgetCode_WidgetCode as ProcFn), merge_maps(&arr(vec![v_props.clone(), obj(vec![("CodeMirror", declared_value(export_value(p_ao_screen_host_cm_src_index_CustomCodeMirror, "CustomCodeMirror", "ao_screen_host_cm_src_index_CustomCodeMirror"), p_ao_screen_host_cm_src_index_CustomCodeMirror as ProcFn)), ("extensions", v_extensions.clone()), ("formatValue", v_format.clone())])]))?], "")?;
+    v_port_3 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetCode_WidgetCode, vec![], "WidgetCode"), p_WidgetCode_WidgetCode as ProcFn), merge_maps(&arr(vec![(*v_props).clone(), obj(vec![("CodeMirror", declared_value(export_value(p_ao_screen_host_cm_src_index_CustomCodeMirror, "CustomCodeMirror", "ao_screen_host_cm_src_index_CustomCodeMirror"), p_ao_screen_host_cm_src_index_CustomCodeMirror as ProcFn)), ("extensions", v_extensions.clone()), ("formatValue", v_format.clone())])]))?], "")?;
     return Ok(v_port_3.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
@@ -138,7 +138,7 @@ pub fn p_ao_screen_host_cm_src_index_CustomWidgetCode(bound: &[V], args: &[V]) -
 /// CustomWidgetCodeSelectable (packages/ao-screen-host-cm/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:101#CustomWidgetCodeSelectable
 pub fn p_ao_screen_host_cm_src_index_CustomWidgetCodeSelectable(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_value: V = V::Undef;
@@ -172,10 +172,10 @@ pub fn p_ao_screen_host_cm_src_index_CustomWidgetCodeSelectable(bound: &[V], arg
     let mut v_port_19: V = V::Undef;
     let mut v_t_20: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("value"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("value"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("value"))?;
     v_value = v_part_2.clone();
-    v_port_3 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("value")])], "")?;
+    v_port_3 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("value")])], "")?;
     v_props = v_port_3.clone();
     v_check_4 = destructure(&v_props, &crate::lit!("schema"), &crate::lit!("props"))?;
     v_part_5 = member(&v_props, &crate::lit!("schema"))?;
@@ -228,98 +228,117 @@ pub fn p_ao_screen_host_cm_src_index_CustomWidgetCodeSelectable(bound: &[V], arg
 /// Screen (packages/ao-screen-host-cm/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:143#Screen
 pub fn p_ao_screen_host_cm_src_index_Screen(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_screen: V = V::Undef;
     let mut v_part_3: V = V::Undef;
     let mut v_onStore: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_onValidity: V = V::Undef;
     let mut v_port_5: V = V::Undef;
-    let mut v_done_6: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_port_8: V = V::Undef;
+    let mut v_port_6: V = V::Undef;
+    let mut v_done_7: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_port_9: V = V::Undef;
     let mut v_store: V = V::Undef;
-    let mut v_part_9: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_setStore: V = V::Undef;
+    let mut v_part_10: V = V::Undef;
     let mut v_port_11: V = V::Undef;
+    let mut v_setStore: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    let mut v_schema: V = V::Undef;
     let mut v_port_13: V = V::Undef;
+    let mut v_schema: V = V::Undef;
+    let mut v_port_14: V = V::Undef;
     let mut v_onChange: V = V::Undef;
-    let mut v_called_14: V = V::Undef;
-    let mut v_v: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_t_17: V = V::Undef;
     let mut v_called_15: V = V::Undef;
-    let mut v_value_18: V = V::Undef;
-    let mut v_value_19: V = V::Undef;
-    let mut v_value_20: V = V::Undef;
+    let mut v_v: V = V::Undef;
+    let mut v_port_17: V = V::Undef;
+    let mut v_t_18: V = V::Undef;
+    let mut v_called_16: V = V::Undef;
+    let mut v_called_19: V = V::Undef;
     let mut v_port_21: V = V::Undef;
-    let mut v_port_22: V = V::Undef;
-    let mut v_port_23: V = V::Undef;
-    let mut v_port_24: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("screen"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("screen"))?;
+    let mut v_t_22: V = V::Undef;
+    let mut v_called_20: V = V::Undef;
+    let mut v_value_23: V = V::Undef;
+    let mut v_value_24: V = V::Undef;
+    let mut v_value_25: V = V::Undef;
+    let mut v_port_26: V = V::Undef;
+    let mut v_port_27: V = V::Undef;
+    let mut v_port_28: V = V::Undef;
+    let mut v_port_29: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("screen"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("screen"))?;
     v_screen = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("onStore"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("onStore"))?;
     v_onStore = v_part_3.clone();
-    v_port_4 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_7, vec![v_screen.clone()], "")], "React.useState"))?;
-    v_port_5 = adapters::port("js.iterator", &[v_port_4.clone()], "")?;
-    v_done_6 = V::Bool(false);
-    v_part_7 = V::Undef;
-    if truthy(&not(&v_done_6)) {
-        v_port_8 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_8, &crate::lit!("done"))?) {
-            v_done_6 = V::Bool(true);
+    v_part_4 = member(v_arg_0, &crate::lit!("onValidity"))?;
+    v_onValidity = v_part_4.clone();
+    v_port_5 = or_not_iterable(adapters::port("react.useState", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_7, vec![v_screen.clone()], "")], "React.useState"))?;
+    v_port_6 = adapters::port("js.iterator", &[v_port_5.clone()], "")?;
+    v_done_7 = V::Bool(false);
+    v_part_8 = V::Undef;
+    if truthy(&not(&v_done_7)) {
+        v_port_9 = adapters::port("js.next", &[v_port_6.clone()], "")?;
+        if truthy(&member(&v_port_9, &crate::lit!("done"))?) {
+            v_done_7 = V::Bool(true);
         } else {
-            v_part_7 = member(&v_port_8, &crate::lit!("value"))?;
+            v_part_8 = member(&v_port_9, &crate::lit!("value"))?;
         }
     }
-    v_store = v_part_7.clone();
-    v_part_9 = V::Undef;
-    if truthy(&not(&v_done_6)) {
-        v_port_10 = adapters::port("js.next", &[v_port_5.clone()], "")?;
-        if truthy(&member(&v_port_10, &crate::lit!("done"))?) {
-            v_done_6 = V::Bool(true);
+    v_store = v_part_8.clone();
+    v_part_10 = V::Undef;
+    if truthy(&not(&v_done_7)) {
+        v_port_11 = adapters::port("js.next", &[v_port_6.clone()], "")?;
+        if truthy(&member(&v_port_11, &crate::lit!("done"))?) {
+            v_done_7 = V::Bool(true);
         } else {
-            v_part_9 = member(&v_port_10, &crate::lit!("value"))?;
+            v_part_10 = member(&v_port_11, &crate::lit!("value"))?;
         }
     }
-    v_setStore = v_part_9.clone();
-    if truthy(&not(&v_done_6)) {
-        v_port_11 = adapters::port("js.iteratorClose", &[v_port_5.clone()], "")?;
+    v_setStore = v_part_10.clone();
+    if truthy(&not(&v_done_7)) {
+        v_port_12 = adapters::port("js.iteratorClose", &[v_port_6.clone()], "")?;
     }
-    v_port_12 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_8, vec![v_screen.clone()], ""), arr(vec![v_screen.clone()])], "React.useMemo")?;
-    v_schema = v_port_12.clone();
-    v_port_13 = adapters::port("react.useCallback", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_9, vec![v_setStore.clone()], ""), arr(vec![])], "React.useCallback")?;
-    v_onChange = v_port_13.clone();
+    v_port_13 = adapters::port("react.useMemo", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_8, vec![v_screen.clone()], ""), arr(vec![v_screen.clone()])], "React.useMemo")?;
+    v_schema = v_port_13.clone();
+    v_port_14 = adapters::port("react.useCallback", &[proc_value(p_ao_screen_host_cm_src_index_Screen_lambda_9, vec![v_setStore.clone()], ""), arr(vec![])], "React.useCallback")?;
+    v_onChange = v_port_14.clone();
     if truthy(&V::Bool(truthy(&v_onStore))) {
-        v_called_14 = method_call(&v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
-        v_v = v_called_14.clone();
+        v_called_15 = method_call(&v_store, &crate::lit!("getValues"), &[], false, false, "store.getValues")?;
+        v_v = v_called_15.clone();
         if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_v))) { member(&v_v, &crate::lit!("toJS"))? } else { v_v.clone() })))) {
-            v_port_16 = adapters::port("immutable.toJS", &[v_v.clone()], "v.toJS")?;
-            v_t_17 = v_port_16.clone();
+            v_port_17 = adapters::port("immutable.toJS", &[v_v.clone()], "v.toJS")?;
+            v_t_18 = v_port_17.clone();
         } else {
-            v_t_17 = (if truthy(&{ let t = V::Bool(strict_eq(&v_v, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_v) } }) { V::Null } else { v_v.clone() });
+            v_t_18 = (if truthy(&{ let t = V::Bool(strict_eq(&v_v, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_v) } }) { V::Null } else { v_v.clone() });
         }
-        v_called_15 = call_text(&v_onStore, &[v_t_17.clone()], "onStore")?;
+        v_called_16 = call_text(&v_onStore, &[v_t_18.clone()], "onStore")?;
     }
-    v_value_18 = p_ao_screen_host_cm_src_index_binding_value(&[], &[])?;
-    v_value_19 = p_ao_screen_host_cm_src_index_t_value(&[], &[])?;
-    v_value_20 = p_ao_screen_host_cm_src_index_validate_value(&[], &[])?;
-    v_port_21 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
-    v_port_22 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_21.clone()], "")?;
-    v_port_23 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_port_22.clone()], "")?;
-    v_port_24 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_18.clone()), ("t", v_value_19.clone()), ("validate", v_value_20.clone())]), v_port_23.clone()], "")?;
-    return Ok(v_port_24.clone());
+    if truthy(&V::Bool(truthy(&v_onValidity))) {
+        v_called_19 = method_call(&v_store, &crate::lit!("getValidity"), &[], false, false, "store.getValidity")?;
+        v_v = v_called_19.clone();
+        if truthy(&V::Bool(truthy(&(if truthy(&V::Bool(truthy(&v_v))) { member(&v_v, &crate::lit!("toJS"))? } else { v_v.clone() })))) {
+            v_port_21 = adapters::port("immutable.toJS", &[v_v.clone()], "v.toJS")?;
+            v_t_22 = v_port_21.clone();
+        } else {
+            v_t_22 = (if truthy(&{ let t = V::Bool(strict_eq(&v_v, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_v) } }) { V::Null } else { v_v.clone() });
+        }
+        v_called_20 = call_text(&v_onValidity, &[v_t_22.clone()], "onValidity")?;
+    }
+    v_value_23 = p_ao_screen_host_cm_src_index_binding_value(&[], &[])?;
+    v_value_24 = p_ao_screen_host_cm_src_index_t_value(&[], &[])?;
+    v_value_25 = p_ao_screen_host_cm_src_index_validate_value(&[], &[])?;
+    v_port_26 = adapters::port("framework.element", &[declared_value(proc_value(p_WidgetEngine_WidgetEngine, vec![], "WidgetEngine"), p_WidgetEngine_WidgetEngine as ProcFn), obj(vec![("isRoot", V::Bool(true)), ("schema", v_schema.clone())])], "")?;
+    v_port_27 = adapters::port("framework.element", &[declared_value(proc_value(p_ds_material_src_GridContainer_GridContainer_GridContainer, vec![], "GridContainer"), p_ds_material_src_GridContainer_GridContainer_GridContainer as ProcFn), V::Null, v_port_26.clone()], "")?;
+    v_port_28 = adapters::port("framework.element", &[declared_value(proc_value(p_UIStoreProvider_UIStoreProvider, vec![], "UIStoreProvider"), p_UIStoreProvider_UIStoreProvider as ProcFn), obj(vec![("store", v_store.clone()), ("onChange", v_onChange.clone()), ("showValidity", not(&not(&V::Bool(truthy(&member(&v_screen, &crate::lit!("showValidity"))?)))))]), v_port_27.clone()], "")?;
+    v_port_29 = adapters::port("framework.element", &[declared_value(proc_value(p_UIMeta_UIMetaProvider, vec![], "UIMetaProvider"), p_UIMeta_UIMetaProvider as ProcFn), obj(vec![("binding", v_value_23.clone()), ("t", v_value_24.clone()), ("validate", v_value_25.clone())]), v_port_28.clone()], "")?;
+    return Ok(v_port_29.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
 /// __package_kit_codemirror (made once)
-/// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:157#__package_kit_codemirror (made once)
+/// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:163#__package_kit_codemirror (made once)
 pub fn p_ao_screen_host_cm_src_index___package_kit_codemirror_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_cm_src_index___package_kit_codemirror_value"))?) {
@@ -333,7 +352,7 @@ pub fn p_ao_screen_host_cm_src_index___package_kit_codemirror_value(bound: &[V],
 }
 
 /// __package_material_code (made once)
-/// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:159#__package_material_code (made once)
+/// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:169#__package_material_code (made once)
 pub fn p_ao_screen_host_cm_src_index___package_material_code_value(bound: &[V], args: &[V]) -> R {
     let mut v_app = app_state();
     if truthy(&has_own(&v_app, &crate::lit!("ao_screen_host_cm_src_index___package_material_code_value"))?) {
@@ -608,7 +627,7 @@ pub fn p_ao_screen_host_cm_src_index_validate_value(bound: &[V], args: &[V]) -> 
 /// languages (packages/ao-screen-host-cm/src/index.tsx)
 /// @origin @ui-schema/ao-screen-host-cm@0.0.0/index.tsx:86#languages
 pub fn p_ao_screen_host_cm_src_index_languages(bound: &[V], args: &[V]) -> R {
-    let mut v_format = arg(args, 0);
+    let v_format = args.get(0).unwrap_or(&V::Undef);
     let mut v_port_1: V = V::Undef;
     let mut v_t_2: V = V::Undef;
     let mut v_port_3: V = V::Undef;
@@ -621,28 +640,28 @@ pub fn p_ao_screen_host_cm_src_index_languages(bound: &[V], args: &[V]) -> R {
     let mut v_port_10: V = V::Undef;
     let mut v_t_11: V = V::Undef;
     let mut v_port_12: V = V::Undef;
-    if truthy(&V::Bool(strict_eq(&v_format, &crate::lit!("json")))) {
+    if truthy(&V::Bool(strict_eq(v_format, &crate::lit!("json")))) {
         v_port_1 = adapters::port("@codemirror/lang-json.json", &[], "json")?;
         v_t_2 = arr(vec![v_port_1.clone()]);
     } else {
         v_t_2 = arr(vec![]);
     }
     v_port_3 = adapters::port("js.items", &[v_t_2.clone()], "")?;
-    if truthy(&V::Bool(strict_eq(&v_format, &crate::lit!("javascript")))) {
+    if truthy(&V::Bool(strict_eq(v_format, &crate::lit!("javascript")))) {
         v_port_4 = adapters::port("@codemirror/lang-javascript.javascript", &[], "javascript")?;
         v_t_5 = arr(vec![v_port_4.clone()]);
     } else {
         v_t_5 = arr(vec![]);
     }
     v_port_6 = adapters::port("js.items", &[v_t_5.clone()], "")?;
-    if truthy(&V::Bool(strict_eq(&v_format, &crate::lit!("html")))) {
+    if truthy(&V::Bool(strict_eq(v_format, &crate::lit!("html")))) {
         v_port_7 = adapters::port("@codemirror/lang-html.html", &[], "html")?;
         v_t_8 = arr(vec![v_port_7.clone()]);
     } else {
         v_t_8 = arr(vec![]);
     }
     v_port_9 = adapters::port("js.items", &[v_t_8.clone()], "")?;
-    if truthy(&V::Bool(strict_eq(&v_format, &crate::lit!("css")))) {
+    if truthy(&V::Bool(strict_eq(v_format, &crate::lit!("css")))) {
         v_port_10 = adapters::port("@codemirror/lang-css.css", &[], "css")?;
         v_t_11 = arr(vec![v_port_10.clone()]);
     } else {
@@ -758,6 +777,14 @@ pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live

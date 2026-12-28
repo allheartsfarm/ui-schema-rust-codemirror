@@ -7,7 +7,7 @@ use crate::adapters;
 /// useCodeMirror (packages/kit-codemirror/src/useCodeMirror/useCodeMirror.ts)
 /// @origin @ui-schema/kit-codemirror@0.0.0/useCodeMirror/useCodeMirror.ts:13#useCodeMirror
 pub fn p_useCodeMirror_useCodeMirror(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
     let mut v_check_1: V = V::Undef;
     let mut v_part_2: V = V::Undef;
     let mut v_onChange: V = V::Undef;
@@ -42,24 +42,24 @@ pub fn p_useCodeMirror_useCodeMirror(bound: &[V], args: &[V]) -> R {
     let mut v_port_18: V = V::Undef;
     let mut v_port_19: V = V::Undef;
     let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("onChange"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("onChange"))?;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("onChange"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("onChange"))?;
     v_onChange = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("value"))?;
+    v_part_3 = member(v_arg_0, &crate::lit!("value"))?;
     if truthy(&is_undefined(&v_part_3)) {
         v_part_3 = crate::lit!("");
     }
     v_value = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("extensions"))?;
+    v_part_4 = member(v_arg_0, &crate::lit!("extensions"))?;
     v_extensions = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("containerRef"))?;
+    v_part_5 = member(v_arg_0, &crate::lit!("containerRef"))?;
     v_containerRef = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("onExternalChange"))?;
+    v_part_6 = member(v_arg_0, &crate::lit!("onExternalChange"))?;
     if truthy(&is_undefined(&v_part_6)) {
         v_part_6 = declared_value(proc_value(p_createEditorView_replaceWholeDoc, vec![], "replaceWholeDoc"), p_createEditorView_replaceWholeDoc as ProcFn);
     }
     v_onExternalChange = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("onViewLifecycle"))?;
+    v_part_7 = member(v_arg_0, &crate::lit!("onViewLifecycle"))?;
     v_onViewLifecycle = v_part_7.clone();
     v_port_8 = adapters::port("react.useRef", &[V::Null], "useRef")?;
     v_editorRef = v_port_8.clone();
@@ -86,6 +86,166 @@ pub fn p_useCodeMirror_useCodeMirror(bound: &[V], args: &[V]) -> R {
     v_port_19 = adapters::port("react.useLayoutEffect", &[proc_value(p_useCodeMirror_useCodeMirror_lambda_12, vec![v_editorRef.clone(), v_extensionCompartment.clone(), v_extensions.clone()], ""), arr(vec![v_extensions.clone()])], "useLayoutEffect")?;
     v_port_20 = adapters::port("react.useLayoutEffect", &[proc_value(p_useCodeMirror_useCodeMirror_lambda_13, vec![v_editorRef.clone(), v_lastValueRef.clone(), v_value.clone(), v_onExternalChangeRef.clone()], ""), arr(vec![v_value.clone()])], "useLayoutEffect")?;
     return Ok(arr(vec![v_editorRef.clone(), member(&v_extensionCompartment, &crate::lit!("current"))?]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// useExtension (packages/kit-codemirror/src/useExtension/useExtension.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/useExtension/useExtension.ts:8#useExtension
+pub fn p_useExtension_useExtension(bound: &[V], args: &[V]) -> R {
+    let v_setupExtension = args.get(0).unwrap_or(&V::Undef);
+    let v_editorRef = args.get(1).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_configuredRef: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_port_3: V = V::Undef;
+    let mut v_compartmentRef: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    v_port_1 = adapters::port("react.useRef", &[V::Null], "useRef")?;
+    v_configuredRef = v_port_1.clone();
+    v_port_2 = adapters::port("@codemirror/state.new.Compartment", &[], "")?;
+    v_port_3 = adapters::port("react.useRef", &[v_port_2.clone()], "useRef")?;
+    v_compartmentRef = v_port_3.clone();
+    v_port_4 = adapters::port("react.useLayoutEffect", &[proc_value(p_useExtension_useExtension_lambda_14, vec![v_configuredRef.clone(), (*v_setupExtension).clone(), (*v_editorRef).clone(), v_compartmentRef.clone()], ""), arr(vec![(*v_editorRef).clone(), (*v_setupExtension).clone()])], "useLayoutEffect")?;
+    return Ok(obj(vec![("compartment", member(&v_compartmentRef, &crate::lit!("current"))?)]));
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// CodeMirror (packages/kit-codemirror/src/CodeMirror/CodeMirror.tsx)
+/// @origin @ui-schema/kit-codemirror@0.0.0/CodeMirror/CodeMirror.tsx:30#CodeMirror
+pub fn p_CodeMirror_CodeMirror(bound: &[V], args: &[V]) -> R {
+    let v_arg_0 = args.get(0).unwrap_or(&V::Undef);
+    let mut v_check_1: V = V::Undef;
+    let mut v_part_2: V = V::Undef;
+    let mut v_classNameContent: V = V::Undef;
+    let mut v_part_3: V = V::Undef;
+    let mut v_onChange: V = V::Undef;
+    let mut v_part_4: V = V::Undef;
+    let mut v_onViewLifecycle: V = V::Undef;
+    let mut v_part_5: V = V::Undef;
+    let mut v_onSetup: V = V::Undef;
+    let mut v_part_6: V = V::Undef;
+    let mut v_onExternalChange: V = V::Undef;
+    let mut v_part_7: V = V::Undef;
+    let mut v_value: V = V::Undef;
+    let mut v_part_8: V = V::Undef;
+    let mut v_extensions: V = V::Undef;
+    let mut v_port_9: V = V::Undef;
+    let mut v_props: V = V::Undef;
+    let mut v_port_10: V = V::Undef;
+    let mut v_containerRef: V = V::Undef;
+    let mut v_r_11: V = V::Undef;
+    let mut v_port_12: V = V::Undef;
+    let mut v_done_13: V = V::Undef;
+    let mut v_part_14: V = V::Undef;
+    let mut v_port_15: V = V::Undef;
+    let mut v_editorRef: V = V::Undef;
+    let mut v_port_16: V = V::Undef;
+    let mut v_port_17: V = V::Undef;
+    let mut v_r_18: V = V::Undef;
+    let mut v_port_19: V = V::Undef;
+    let mut v_port_20: V = V::Undef;
+    v_check_1 = destructure(v_arg_0, &crate::lit!("classNameContent"), &V::Null)?;
+    v_part_2 = member(v_arg_0, &crate::lit!("classNameContent"))?;
+    v_classNameContent = v_part_2.clone();
+    v_part_3 = member(v_arg_0, &crate::lit!("onChange"))?;
+    v_onChange = v_part_3.clone();
+    v_part_4 = member(v_arg_0, &crate::lit!("onViewLifecycle"))?;
+    v_onViewLifecycle = v_part_4.clone();
+    v_part_5 = member(v_arg_0, &crate::lit!("onSetup"))?;
+    v_onSetup = v_part_5.clone();
+    v_part_6 = member(v_arg_0, &crate::lit!("onExternalChange"))?;
+    v_onExternalChange = v_part_6.clone();
+    v_part_7 = member(v_arg_0, &crate::lit!("value"))?;
+    if truthy(&is_undefined(&v_part_7)) {
+        v_part_7 = crate::lit!("");
+    }
+    v_value = v_part_7.clone();
+    v_part_8 = member(v_arg_0, &crate::lit!("extensions"))?;
+    v_extensions = v_part_8.clone();
+    v_port_9 = adapters::port("js.objectRest", &[(*v_arg_0).clone(), arr(vec![crate::lit!("classNameContent"), crate::lit!("onChange"), crate::lit!("onViewLifecycle"), crate::lit!("onSetup"), crate::lit!("onExternalChange"), crate::lit!("value"), crate::lit!("extensions")])], "")?;
+    v_props = v_port_9.clone();
+    v_port_10 = adapters::port("react.useRef", &[V::Null], "useRef")?;
+    v_containerRef = v_port_10.clone();
+    v_r_11 = p_useCodeMirror_useCodeMirror(&[], &[obj(vec![("onChange", v_onChange.clone()), ("value", v_value.clone()), ("extensions", v_extensions.clone()), ("containerRef", v_containerRef.clone()), ("onExternalChange", v_onExternalChange.clone()), ("onViewLifecycle", v_onViewLifecycle.clone())])])?;
+    v_port_12 = adapters::port("js.iterator", &[v_r_11.clone()], "")?;
+    v_done_13 = V::Bool(false);
+    v_part_14 = V::Undef;
+    if truthy(&not(&v_done_13)) {
+        v_port_15 = adapters::port("js.next", &[v_port_12.clone()], "")?;
+        if truthy(&member(&v_port_15, &crate::lit!("done"))?) {
+            v_done_13 = V::Bool(true);
+        } else {
+            v_part_14 = member(&v_port_15, &crate::lit!("value"))?;
+        }
+    }
+    v_editorRef = v_part_14.clone();
+    if truthy(&not(&v_done_13)) {
+        v_port_16 = adapters::port("js.iteratorClose", &[v_port_12.clone()], "")?;
+    }
+    v_port_17 = adapters::port("react.useCallback", &[proc_value(p_CodeMirror_CodeMirror_lambda_28, vec![v_classNameContent.clone()], ""), arr(vec![v_classNameContent.clone()])], "useCallback")?;
+    v_r_18 = p_useExtension_useExtension(&[], &[v_port_17.clone(), v_editorRef.clone()])?;
+    v_port_19 = adapters::port("react.useLayoutEffect", &[proc_value(p_CodeMirror_CodeMirror_lambda_29, vec![v_onSetup.clone(), v_editorRef.clone()], ""), arr(vec![v_editorRef.clone(), v_onSetup.clone()])], "useLayoutEffect")?;
+    v_port_20 = adapters::port("framework.element", &[crate::lit!("div"), merge_maps(&arr(vec![obj(vec![("ref", v_containerRef.clone())]), v_props.clone()]))?], "")?;
+    return Ok(v_port_20.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// replaceWholeDoc (packages/kit-codemirror/src/createEditorView/createEditorView.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/createEditorView/createEditorView.ts:8#replaceWholeDoc
+pub fn p_createEditorView_replaceWholeDoc(bound: &[V], args: &[V]) -> R {
+    let v_editor = args.get(0).unwrap_or(&V::Undef);
+    let v_nextValue = args.get(1).unwrap_or(&V::Undef);
+    let mut v_opt_4: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_called_3: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    if truthy(&{ let t = V::Bool(strict_eq(v_editor, &V::Null)); if truthy(&t) { t } else { is_undefined(v_editor) } }) {
+        v_opt_4 = V::Undef;
+    } else {
+        v_port_2 = adapters::port("@codemirror/state.value.Transaction", &[], "")?;
+        v_called_3 = method_call(&member(&v_port_2, &crate::lit!("remote"))?, &crate::lit!("of"), &[V::Bool(true)], false, false, "Transaction.remote.of")?;
+        v_called_1 = method_call(v_editor, &crate::lit!("dispatch"), &[obj(vec![("annotations", v_called_3.clone()), ("changes", obj(vec![("from", n(0.0_f64)), ("to", member(&member(&member(v_editor, &crate::lit!("state"))?, &crate::lit!("doc"))?, &crate::lit!("length"))?), ("insert", (*v_nextValue).clone())]))])], true, false, "editor?.dispatch")?;
+        v_opt_4 = v_called_1.clone();
+    }
+    return Ok(V::Undef);
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// createEditorView (packages/kit-codemirror/src/createEditorView/createEditorView.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/createEditorView/createEditorView.ts:19#createEditorView
+pub fn p_createEditorView_createEditorView(bound: &[V], args: &[V]) -> R {
+    let v_lastValueRef = args.get(0).unwrap_or(&V::Undef);
+    let v_extensions = args.get(1).unwrap_or(&V::Undef);
+    let v_onChangeRef = args.get(2).unwrap_or(&V::Undef);
+    let v_parent = args.get(3).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_port_2: V = V::Undef;
+    let mut v_called_3: V = V::Undef;
+    let mut v_port_4: V = V::Undef;
+    let mut v_port_5: V = V::Undef;
+    v_port_1 = adapters::port("js.items", &[(if truthy(&V::Bool(truthy(v_extensions))) { (*v_extensions).clone() } else { arr(vec![]) })], "")?;
+    v_port_2 = adapters::port("@codemirror/view.value.EditorView", &[], "")?;
+    v_called_3 = method_call(&member(&v_port_2, &crate::lit!("updateListener"))?, &crate::lit!("of"), &[proc_value(p_createEditorView_createEditorView_lambda_30, vec![(*v_lastValueRef).clone(), (*v_onChangeRef).clone()], "")], false, false, "EditorView.updateListener.of")?;
+    v_port_4 = adapters::port("@codemirror/state.EditorState.create", &[obj(vec![("extensions", concatenate(&[v_port_1.clone(), arr(vec![v_called_3.clone()])])), ("doc", member(v_lastValueRef, &crate::lit!("current"))?)])], "EditorState.create")?;
+    v_port_5 = adapters::port("@codemirror/view.new.EditorView", &[obj(vec![("state", v_port_4.clone()), ("parent", (*v_parent).clone())])], "")?;
+    return Ok(v_port_5.clone());
+    #[allow(unreachable_code)]
+    Ok(V::Undef)
+}
+
+/// isRemoteChange (packages/kit-codemirror/src/isRemoteChange/isRemoteChange.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/isRemoteChange/isRemoteChange.ts:4#isRemoteChange
+pub fn p_isRemoteChange_isRemoteChange(bound: &[V], args: &[V]) -> R {
+    let v_update = args.get(0).unwrap_or(&V::Undef);
+    let mut v_port_1: V = V::Undef;
+    let mut v_called_2: V = V::Undef;
+    v_port_1 = adapters::port("@codemirror/view.transactions", &[(*v_update).clone()], "")?;
+    v_called_2 = method_call(&v_port_1, &crate::lit!("some"), &[proc_value(p_isRemoteChange_isRemoteChange_lambda_31, vec![], "")], false, false, "update.transactions.some")?;
+    return Ok(v_called_2.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -205,54 +365,6 @@ pub fn p_useCodeMirror_useCodeMirror_lambda_13(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// useCodeMirror_useCodeMirror_lambda_10_lambda_32 (packages/kit-codemirror/src/useCodeMirror/useCodeMirror.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/useCodeMirror/useCodeMirror.ts:71#useCodeMirror_useCodeMirror_lambda_10_lambda_32
-pub fn p_useCodeMirror_useCodeMirror_lambda_10_lambda_32(bound: &[V], args: &[V]) -> R {
-    let mut v_onViewLifecycleRef = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
-    let mut v_editorView = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
-    let mut v_editorRef = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
-    let mut v_called_1: V = V::Undef;
-    let mut v_opt_3: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&member(&v_onViewLifecycleRef, &crate::lit!("current"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_onViewLifecycleRef, &crate::lit!("current"))?) } }) {
-        v_called_1 = V::Undef;
-    } else {
-        v_called_1 = method_call(&v_onViewLifecycleRef, &crate::lit!("current"), &[V::Null, V::Bool(true)], false, true, "onViewLifecycleRef.current")?;
-    }
-    if truthy(&{ let t = V::Bool(strict_eq(&v_editorView, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_editorView) } }) {
-        v_opt_3 = V::Undef;
-    } else {
-        v_called_2 = method_call(&v_editorView, &crate::lit!("destroy"), &[], true, false, "editorView?.destroy")?;
-        v_opt_3 = v_called_2.clone();
-    }
-    let _ = put(&v_editorRef, &crate::lit!("current"), V::Null).map(|_| V::Null)?;
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// useExtension (packages/kit-codemirror/src/useExtension/useExtension.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/useExtension/useExtension.ts:8#useExtension
-pub fn p_useExtension_useExtension(bound: &[V], args: &[V]) -> R {
-    let mut v_setupExtension = arg(args, 0);
-    let mut v_editorRef = arg(args, 1);
-    let mut v_port_1: V = V::Undef;
-    let mut v_configuredRef: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_port_3: V = V::Undef;
-    let mut v_compartmentRef: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    v_port_1 = adapters::port("react.useRef", &[V::Null], "useRef")?;
-    v_configuredRef = v_port_1.clone();
-    v_port_2 = adapters::port("@codemirror/state.new.Compartment", &[], "")?;
-    v_port_3 = adapters::port("react.useRef", &[v_port_2.clone()], "useRef")?;
-    v_compartmentRef = v_port_3.clone();
-    v_port_4 = adapters::port("react.useLayoutEffect", &[proc_value(p_useExtension_useExtension_lambda_14, vec![v_configuredRef.clone(), v_setupExtension.clone(), v_editorRef.clone(), v_compartmentRef.clone()], ""), arr(vec![v_editorRef.clone(), v_setupExtension.clone()])], "useLayoutEffect")?;
-    return Ok(obj(vec![("compartment", member(&v_compartmentRef, &crate::lit!("current"))?)]));
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// useExtension_useExtension_lambda_14 (packages/kit-codemirror/src/useExtension/useExtension.ts)
 /// @origin @ui-schema/kit-codemirror@0.0.0/useExtension/useExtension.ts:16#useExtension_useExtension_lambda_14
 pub fn p_useExtension_useExtension_lambda_14(bound: &[V], args: &[V]) -> R {
@@ -310,87 +422,6 @@ pub fn p_useExtension_useExtension_lambda_14(bound: &[V], args: &[V]) -> R {
     Ok(V::Undef)
 }
 
-/// CodeMirror (packages/kit-codemirror/src/CodeMirror/CodeMirror.tsx)
-/// @origin @ui-schema/kit-codemirror@0.0.0/CodeMirror/CodeMirror.tsx:30#CodeMirror
-pub fn p_CodeMirror_CodeMirror(bound: &[V], args: &[V]) -> R {
-    let mut v_arg_0 = arg(args, 0);
-    let mut v_check_1: V = V::Undef;
-    let mut v_part_2: V = V::Undef;
-    let mut v_classNameContent: V = V::Undef;
-    let mut v_part_3: V = V::Undef;
-    let mut v_onChange: V = V::Undef;
-    let mut v_part_4: V = V::Undef;
-    let mut v_onViewLifecycle: V = V::Undef;
-    let mut v_part_5: V = V::Undef;
-    let mut v_onSetup: V = V::Undef;
-    let mut v_part_6: V = V::Undef;
-    let mut v_onExternalChange: V = V::Undef;
-    let mut v_part_7: V = V::Undef;
-    let mut v_value: V = V::Undef;
-    let mut v_part_8: V = V::Undef;
-    let mut v_extensions: V = V::Undef;
-    let mut v_port_9: V = V::Undef;
-    let mut v_props: V = V::Undef;
-    let mut v_port_10: V = V::Undef;
-    let mut v_containerRef: V = V::Undef;
-    let mut v_r_11: V = V::Undef;
-    let mut v_port_12: V = V::Undef;
-    let mut v_done_13: V = V::Undef;
-    let mut v_part_14: V = V::Undef;
-    let mut v_port_15: V = V::Undef;
-    let mut v_editorRef: V = V::Undef;
-    let mut v_port_16: V = V::Undef;
-    let mut v_port_17: V = V::Undef;
-    let mut v_r_18: V = V::Undef;
-    let mut v_port_19: V = V::Undef;
-    let mut v_port_20: V = V::Undef;
-    v_check_1 = destructure(&v_arg_0, &crate::lit!("classNameContent"), &V::Null)?;
-    v_part_2 = member(&v_arg_0, &crate::lit!("classNameContent"))?;
-    v_classNameContent = v_part_2.clone();
-    v_part_3 = member(&v_arg_0, &crate::lit!("onChange"))?;
-    v_onChange = v_part_3.clone();
-    v_part_4 = member(&v_arg_0, &crate::lit!("onViewLifecycle"))?;
-    v_onViewLifecycle = v_part_4.clone();
-    v_part_5 = member(&v_arg_0, &crate::lit!("onSetup"))?;
-    v_onSetup = v_part_5.clone();
-    v_part_6 = member(&v_arg_0, &crate::lit!("onExternalChange"))?;
-    v_onExternalChange = v_part_6.clone();
-    v_part_7 = member(&v_arg_0, &crate::lit!("value"))?;
-    if truthy(&is_undefined(&v_part_7)) {
-        v_part_7 = crate::lit!("");
-    }
-    v_value = v_part_7.clone();
-    v_part_8 = member(&v_arg_0, &crate::lit!("extensions"))?;
-    v_extensions = v_part_8.clone();
-    v_port_9 = adapters::port("js.objectRest", &[v_arg_0.clone(), arr(vec![crate::lit!("classNameContent"), crate::lit!("onChange"), crate::lit!("onViewLifecycle"), crate::lit!("onSetup"), crate::lit!("onExternalChange"), crate::lit!("value"), crate::lit!("extensions")])], "")?;
-    v_props = v_port_9.clone();
-    v_port_10 = adapters::port("react.useRef", &[V::Null], "useRef")?;
-    v_containerRef = v_port_10.clone();
-    v_r_11 = p_useCodeMirror_useCodeMirror(&[], &[obj(vec![("onChange", v_onChange.clone()), ("value", v_value.clone()), ("extensions", v_extensions.clone()), ("containerRef", v_containerRef.clone()), ("onExternalChange", v_onExternalChange.clone()), ("onViewLifecycle", v_onViewLifecycle.clone())])])?;
-    v_port_12 = adapters::port("js.iterator", &[v_r_11.clone()], "")?;
-    v_done_13 = V::Bool(false);
-    v_part_14 = V::Undef;
-    if truthy(&not(&v_done_13)) {
-        v_port_15 = adapters::port("js.next", &[v_port_12.clone()], "")?;
-        if truthy(&member(&v_port_15, &crate::lit!("done"))?) {
-            v_done_13 = V::Bool(true);
-        } else {
-            v_part_14 = member(&v_port_15, &crate::lit!("value"))?;
-        }
-    }
-    v_editorRef = v_part_14.clone();
-    if truthy(&not(&v_done_13)) {
-        v_port_16 = adapters::port("js.iteratorClose", &[v_port_12.clone()], "")?;
-    }
-    v_port_17 = adapters::port("react.useCallback", &[proc_value(p_CodeMirror_CodeMirror_lambda_28, vec![v_classNameContent.clone()], ""), arr(vec![v_classNameContent.clone()])], "useCallback")?;
-    v_r_18 = p_useExtension_useExtension(&[], &[v_port_17.clone(), v_editorRef.clone()])?;
-    v_port_19 = adapters::port("react.useLayoutEffect", &[proc_value(p_CodeMirror_CodeMirror_lambda_29, vec![v_onSetup.clone(), v_editorRef.clone()], ""), arr(vec![v_editorRef.clone(), v_onSetup.clone()])], "useLayoutEffect")?;
-    v_port_20 = adapters::port("framework.element", &[crate::lit!("div"), merge_maps(&arr(vec![obj(vec![("ref", v_containerRef.clone())]), v_props.clone()]))?], "")?;
-    return Ok(v_port_20.clone());
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
 /// CodeMirror_CodeMirror_lambda_28 (packages/kit-codemirror/src/CodeMirror/CodeMirror.tsx)
 /// @origin @ui-schema/kit-codemirror@0.0.0/CodeMirror/CodeMirror.tsx:56#CodeMirror_CodeMirror_lambda_28
 pub fn p_CodeMirror_CodeMirror_lambda_28(bound: &[V], args: &[V]) -> R {
@@ -418,50 +449,6 @@ pub fn p_CodeMirror_CodeMirror_lambda_29(bound: &[V], args: &[V]) -> R {
         v_called_1 = call_text(&v_onSetup, &[member(&v_editorRef, &crate::lit!("current"))?], "onSetup")?;
         return Ok(v_called_1.clone());
     }
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// replaceWholeDoc (packages/kit-codemirror/src/createEditorView/createEditorView.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/createEditorView/createEditorView.ts:8#replaceWholeDoc
-pub fn p_createEditorView_replaceWholeDoc(bound: &[V], args: &[V]) -> R {
-    let mut v_editor = arg(args, 0);
-    let mut v_nextValue = arg(args, 1);
-    let mut v_opt_4: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_called_1: V = V::Undef;
-    if truthy(&{ let t = V::Bool(strict_eq(&v_editor, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_editor) } }) {
-        v_opt_4 = V::Undef;
-    } else {
-        v_port_2 = adapters::port("@codemirror/state.value.Transaction", &[], "")?;
-        v_called_3 = method_call(&member(&v_port_2, &crate::lit!("remote"))?, &crate::lit!("of"), &[V::Bool(true)], false, false, "Transaction.remote.of")?;
-        v_called_1 = method_call(&v_editor, &crate::lit!("dispatch"), &[obj(vec![("annotations", v_called_3.clone()), ("changes", obj(vec![("from", n(0.0_f64)), ("to", member(&member(&member(&v_editor, &crate::lit!("state"))?, &crate::lit!("doc"))?, &crate::lit!("length"))?), ("insert", v_nextValue.clone())]))])], true, false, "editor?.dispatch")?;
-        v_opt_4 = v_called_1.clone();
-    }
-    return Ok(V::Undef);
-    #[allow(unreachable_code)]
-    Ok(V::Undef)
-}
-
-/// createEditorView (packages/kit-codemirror/src/createEditorView/createEditorView.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/createEditorView/createEditorView.ts:19#createEditorView
-pub fn p_createEditorView_createEditorView(bound: &[V], args: &[V]) -> R {
-    let mut v_lastValueRef = arg(args, 0);
-    let mut v_extensions = arg(args, 1);
-    let mut v_onChangeRef = arg(args, 2);
-    let mut v_parent = arg(args, 3);
-    let mut v_port_1: V = V::Undef;
-    let mut v_port_2: V = V::Undef;
-    let mut v_called_3: V = V::Undef;
-    let mut v_port_4: V = V::Undef;
-    let mut v_port_5: V = V::Undef;
-    v_port_1 = adapters::port("js.items", &[(if truthy(&V::Bool(truthy(&v_extensions))) { v_extensions.clone() } else { arr(vec![]) })], "")?;
-    v_port_2 = adapters::port("@codemirror/view.value.EditorView", &[], "")?;
-    v_called_3 = method_call(&member(&v_port_2, &crate::lit!("updateListener"))?, &crate::lit!("of"), &[proc_value(p_createEditorView_createEditorView_lambda_30, vec![v_lastValueRef.clone(), v_onChangeRef.clone()], "")], false, false, "EditorView.updateListener.of")?;
-    v_port_4 = adapters::port("@codemirror/state.EditorState.create", &[obj(vec![("extensions", concatenate(&[v_port_1.clone(), arr(vec![v_called_3.clone()])])), ("doc", member(&v_lastValueRef, &crate::lit!("current"))?)])], "EditorState.create")?;
-    v_port_5 = adapters::port("@codemirror/view.new.EditorView", &[obj(vec![("state", v_port_4.clone()), ("parent", v_parent.clone())])], "")?;
-    return Ok(v_port_5.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -499,28 +486,41 @@ pub fn p_createEditorView_createEditorView_lambda_30(bound: &[V], args: &[V]) ->
     Ok(V::Undef)
 }
 
-/// isRemoteChange (packages/kit-codemirror/src/isRemoteChange/isRemoteChange.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/isRemoteChange/isRemoteChange.ts:4#isRemoteChange
-pub fn p_isRemoteChange_isRemoteChange(bound: &[V], args: &[V]) -> R {
-    let mut v_update = arg(args, 0);
-    let mut v_port_1: V = V::Undef;
-    let mut v_called_2: V = V::Undef;
-    v_port_1 = adapters::port("@codemirror/view.transactions", &[v_update.clone()], "")?;
-    v_called_2 = method_call(&v_port_1, &crate::lit!("some"), &[proc_value(p_isRemoteChange_isRemoteChange_lambda_31, vec![], "")], false, false, "update.transactions.some")?;
-    return Ok(v_called_2.clone());
+/// isRemoteChange_isRemoteChange_lambda_31 (packages/kit-codemirror/src/isRemoteChange/isRemoteChange.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/isRemoteChange/isRemoteChange.ts:5#isRemoteChange_isRemoteChange_lambda_31
+pub fn p_isRemoteChange_isRemoteChange_lambda_31(bound: &[V], args: &[V]) -> R {
+    let v_t = args.get(0).unwrap_or(&V::Undef);
+    let mut v_port_2: V = V::Undef;
+    let mut v_called_1: V = V::Undef;
+    v_port_2 = adapters::port("@codemirror/state.value.Transaction", &[], "")?;
+    v_called_1 = method_call(v_t, &crate::lit!("annotation"), &[member(&v_port_2, &crate::lit!("remote"))?], false, false, "t.annotation")?;
+    return Ok(v_called_1.clone());
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
 
-/// isRemoteChange_isRemoteChange_lambda_31 (packages/kit-codemirror/src/isRemoteChange/isRemoteChange.ts)
-/// @origin @ui-schema/kit-codemirror@0.0.0/isRemoteChange/isRemoteChange.ts:5#isRemoteChange_isRemoteChange_lambda_31
-pub fn p_isRemoteChange_isRemoteChange_lambda_31(bound: &[V], args: &[V]) -> R {
-    let mut v_t = arg(args, 0);
-    let mut v_port_2: V = V::Undef;
+/// useCodeMirror_useCodeMirror_lambda_10_lambda_32 (packages/kit-codemirror/src/useCodeMirror/useCodeMirror.ts)
+/// @origin @ui-schema/kit-codemirror@0.0.0/useCodeMirror/useCodeMirror.ts:71#useCodeMirror_useCodeMirror_lambda_10_lambda_32
+pub fn p_useCodeMirror_useCodeMirror_lambda_10_lambda_32(bound: &[V], args: &[V]) -> R {
+    let mut v_onViewLifecycleRef = if bound.is_empty() { arg(args, 0) } else { bound_arg(bound, 0) };
+    let mut v_editorView = if bound.is_empty() { arg(args, 1) } else { bound_arg(bound, 1) };
+    let mut v_editorRef = if bound.is_empty() { arg(args, 2) } else { bound_arg(bound, 2) };
     let mut v_called_1: V = V::Undef;
-    v_port_2 = adapters::port("@codemirror/state.value.Transaction", &[], "")?;
-    v_called_1 = method_call(&v_t, &crate::lit!("annotation"), &[member(&v_port_2, &crate::lit!("remote"))?], false, false, "t.annotation")?;
-    return Ok(v_called_1.clone());
+    let mut v_opt_3: V = V::Undef;
+    let mut v_called_2: V = V::Undef;
+    if truthy(&{ let t = V::Bool(strict_eq(&member(&v_onViewLifecycleRef, &crate::lit!("current"))?, &V::Null)); if truthy(&t) { t } else { is_undefined(&member(&v_onViewLifecycleRef, &crate::lit!("current"))?) } }) {
+        v_called_1 = V::Undef;
+    } else {
+        v_called_1 = method_call(&v_onViewLifecycleRef, &crate::lit!("current"), &[V::Null, V::Bool(true)], false, true, "onViewLifecycleRef.current")?;
+    }
+    if truthy(&{ let t = V::Bool(strict_eq(&v_editorView, &V::Null)); if truthy(&t) { t } else { is_undefined(&v_editorView) } }) {
+        v_opt_3 = V::Undef;
+    } else {
+        v_called_2 = method_call(&v_editorView, &crate::lit!("destroy"), &[], true, false, "editorView?.destroy")?;
+        v_opt_3 = v_called_2.clone();
+    }
+    let _ = put(&v_editorRef, &crate::lit!("current"), V::Null).map(|_| V::Null)?;
+    return Ok(V::Undef);
     #[allow(unreachable_code)]
     Ok(V::Undef)
 }
@@ -529,26 +529,34 @@ pub fn p_isRemoteChange_isRemoteChange_lambda_31(bound: &[V], args: &[V]) -> R {
 pub fn process(id: &str) -> Option<(ProcFn, &'static [&'static str])> {
     match id {
         "useCodeMirror_useCodeMirror" => Some((p_useCodeMirror_useCodeMirror as ProcFn, &["arg_0"])),
+        "useExtension_useExtension" => Some((p_useExtension_useExtension as ProcFn, &["setupExtension", "editorRef"])),
+        "CodeMirror_CodeMirror" => Some((p_CodeMirror_CodeMirror as ProcFn, &["arg_0"])),
+        "createEditorView_replaceWholeDoc" => Some((p_createEditorView_replaceWholeDoc as ProcFn, &["editor", "nextValue"])),
+        "createEditorView_createEditorView" => Some((p_createEditorView_createEditorView as ProcFn, &["lastValueRef", "extensions", "onChangeRef", "parent"])),
+        "isRemoteChange_isRemoteChange" => Some((p_isRemoteChange_isRemoteChange as ProcFn, &["update"])),
         "useCodeMirror_useCodeMirror_lambda_10" => Some((p_useCodeMirror_useCodeMirror_lambda_10 as ProcFn, &["lastValueRef", "extensionCompartment", "extensions", "readOnlyCompartment", "onChangeRef", "containerRef", "editorRef", "onViewLifecycleRef"])),
         "useCodeMirror_useCodeMirror_lambda_11" => Some((p_useCodeMirror_useCodeMirror_lambda_11 as ProcFn, &["editorRef", "readOnlyCompartment", "editable"])),
         "useCodeMirror_useCodeMirror_lambda_12" => Some((p_useCodeMirror_useCodeMirror_lambda_12 as ProcFn, &["editorRef", "extensionCompartment", "extensions"])),
         "useCodeMirror_useCodeMirror_lambda_13" => Some((p_useCodeMirror_useCodeMirror_lambda_13 as ProcFn, &["editorRef", "lastValueRef", "value", "onExternalChangeRef"])),
-        "useCodeMirror_useCodeMirror_lambda_10_lambda_32" => Some((p_useCodeMirror_useCodeMirror_lambda_10_lambda_32 as ProcFn, &["onViewLifecycleRef", "editorView", "editorRef"])),
-        "useExtension_useExtension" => Some((p_useExtension_useExtension as ProcFn, &["setupExtension", "editorRef"])),
         "useExtension_useExtension_lambda_14" => Some((p_useExtension_useExtension_lambda_14 as ProcFn, &["configuredRef", "setupExtension", "editorRef", "compartmentRef"])),
-        "CodeMirror_CodeMirror" => Some((p_CodeMirror_CodeMirror as ProcFn, &["arg_0"])),
         "CodeMirror_CodeMirror_lambda_28" => Some((p_CodeMirror_CodeMirror_lambda_28 as ProcFn, &["classNameContent"])),
         "CodeMirror_CodeMirror_lambda_29" => Some((p_CodeMirror_CodeMirror_lambda_29 as ProcFn, &["onSetup", "editorRef"])),
-        "createEditorView_replaceWholeDoc" => Some((p_createEditorView_replaceWholeDoc as ProcFn, &["editor", "nextValue"])),
-        "createEditorView_createEditorView" => Some((p_createEditorView_createEditorView as ProcFn, &["lastValueRef", "extensions", "onChangeRef", "parent"])),
         "createEditorView_createEditorView_lambda_30" => Some((p_createEditorView_createEditorView_lambda_30 as ProcFn, &["viewUpdate", "lastValueRef", "onChangeRef"])),
-        "isRemoteChange_isRemoteChange" => Some((p_isRemoteChange_isRemoteChange as ProcFn, &["update"])),
         "isRemoteChange_isRemoteChange_lambda_31" => Some((p_isRemoteChange_isRemoteChange_lambda_31 as ProcFn, &["t"])),
+        "useCodeMirror_useCodeMirror_lambda_10_lambda_32" => Some((p_useCodeMirror_useCodeMirror_lambda_10_lambda_32 as ProcFn, &["onViewLifecycleRef", "editorView", "editorRef"])),
         _ => None,
     }
 }
 
 
+
+/// the error boundary handler (static getDerivedStateFromError) of a React class component, by its model id
+pub fn react_error_handler(id: &str) -> Option<ProcFn> {
+    match id {
+
+        _ => None,
+    }
+}
 
 /// the library's module top levels (biz:init: a mixin onto a class's prototype, caches), run once, in module order,
 /// whether class instances and prototypes cross the bridge live
