@@ -21,20 +21,33 @@
         "ours": 16,
         "of": 16
       },
-      "files": {
-        "of": 5,
-        "modules": 1
-      },
       "types": {
         "ours": 0,
         "of": 6,
-        "note": "exports are runtime values (V) in Rust; no typed signatures yet"
+        "note": "exports are runtime values (V) in Rust; no typed signatures yet",
+        "why": {
+          "exports are runtime values (V) in Rust; no typed signatures yet": 6
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 5,
+        "of": 5,
+        "extra": [],
+        "notCalled": 17
+      },
+      "files": {
+        "of": 5,
+        "modules": 1
       },
       "recorded": {
         "of": 290,
         "js": 290,
         "rows": 10,
-        "rust": null
+        "rust": 269
       }
     },
     {
@@ -58,27 +71,40 @@
         "ours": 14,
         "of": 14
       },
-      "files": {
-        "of": 5,
-        "modules": 1
-      },
       "types": {
         "ours": 0,
         "of": 5,
-        "note": "exports are runtime values (V) in Rust; no typed signatures yet"
+        "note": "exports are runtime values (V) in Rust; no typed signatures yet",
+        "why": {
+          "exports are runtime values (V) in Rust; no typed signatures yet": 5
+        },
+        "answers": {
+          "checked": 0,
+          "mismatch": []
+        }
+      },
+      "moduleImports": {
+        "ours": 5,
+        "of": 5,
+        "extra": [],
+        "notCalled": 22
+      },
+      "files": {
+        "of": 5,
+        "modules": 1
       },
       "recorded": {
         "of": 527,
         "js": 527,
         "rows": 23,
-        "rust": null
+        "rust": 508
       }
     }
   ],
   "set": "ui-schema-rust-codemirror",
   "name": "ui-schema-rust-codemirror",
   "pin": "2ff088e",
-  "base": "ui-schema-rust 0.1.10",
+  "base": "ui-schema-rust 0.2.0",
   "out": "oss/ui-schema-rust-codemirror",
   "crates": [
     "ui-schema-rust-kit-codemirror",

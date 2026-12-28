@@ -6,10 +6,15 @@ How close these crates are to react-codemirror at commit `2ff088e`, counted by t
 
 Ours of the original's, counted by the release command. Tests: the original's own test cases that run and pass as Rust tests. Exports: each export of the package's source found in the crates. Imports: the crate depends on what its package.json names. Functions: the original's functions with a Rust function. Files: the original's source files, and the Rust modules they are written into today.
 
-| Package | Crate | Tests | Exports | Imports | Functions | Files |
-| --- | --- | --- | --- | --- | --- | --- |
-| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match | 16 of 16 | 5 files in 1 module |
-| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match | 14 of 14 | 5 files in 1 module |
+| Package | Crate | Tests | Exports | Imports | Functions | Plain Rust types | Typed answers checked | Files |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match, 5 of 5 files | 16 of 16 | 0 of 6 | 0 of 0 | 5 files in 1 module |
+| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match, 5 of 5 files | 14 of 14 | 0 of 5 | 0 of 0 | 5 files in 1 module |
+
+### Exports without plain Rust types, and why
+
+- `@ui-schema/kit-codemirror`: 6 exports are runtime values (V) in Rust; no typed signatures yet
+- `@ui-schema/material-code`: 5 exports are runtime values (V) in Rust; no typed signatures yet
 
 The original packages ship no test files of their own, so "Tests" has nothing to count. Their behaviour is held instead by the recorded uses below and by the demo's checks.
 
@@ -17,10 +22,13 @@ The original packages ship no test files of their own, so "Tests" has nothing to
 
 | Package | Types | Recorded uses (unique calls) | Replayed on the translated JavaScript | Replayed on Rust | JavaScript files in the crate |
 | --- | --- | --- | --- | --- | --- |
-| `@ui-schema/kit-codemirror` | 0 of 6 | 290 | 290 (10 functions) | not yet | 0 |
-| `@ui-schema/material-code` | 0 of 5 | 527 | 527 (23 functions) | not yet | 0 |
+| `@ui-schema/kit-codemirror` | 0 of 6 | 290 | 290 (10 functions) | 269 of 290 | 0 |
+| `@ui-schema/material-code` | 0 of 5 | 527 | 527 (23 functions) | 508 of 527 | 0 |
 
-Types: each export's TypeScript signature. In Rust the exports are functions over the runtime's values, so none has a typed signature yet. Recorded uses: the calls recorded while the original's demo and stories ran (the translator's package gate), replayed on the translated JavaScript and the BPMN runtime; replaying them on the Rust crates is not done yet.
+Types: each export's TypeScript signature. In Rust the exports are functions over the runtime's values, so none has a typed signature yet. Recorded uses: the calls recorded while the original's demo and stories ran (the translator's package gate), replayed on the translated JavaScript and on the Rust build. The package gate's recorded uses replayed on each package's Rust build compiled to WebAssembly (ports answered by the JavaScript host): `node convert/package-gate/rust-replay.mjs ui-schema <package>` after the gate has scored it. Dec 28 2026.
+
+- `@ui-schema/kit-codemirror`: 269 of 290 the same. 21 differ only in the TypeError's text: the original ran through Babel, so V8 names Babel's lowered callee (`editor.dispatch`, `_containerRef$current.append`) where the Rust build names the source's (`editor?.dispatch`, `containerRef.current?.append`)
+- `@ui-schema/material-code`: 508 of 527 the same. 2 useEditorTheme cases with an Immutable.js value inside a style: the original throws style-mod's RangeError, the Rust build's bridge hands the value back as a plain object and the theme is made; the 17 useHighlightStyle cases after them differ only in style-mod's shared class-name counter (two names fewer)
 
 ## The demo's checks (`cargo test`)
 
