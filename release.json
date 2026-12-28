@@ -2,7 +2,7 @@
   "set": "ui-schema-rust-codemirror",
   "name": "ui-schema-rust-codemirror",
   "pin": "2ff088e",
-  "base": "ui-schema-rust 0.1.2",
+  "base": "ui-schema-rust 0.1.9",
   "out": "oss/ui-schema-rust-codemirror",
   "crates": [
     "ui-schema-rust-kit-codemirror",
@@ -35,5 +35,22 @@
     }
   },
   "screens": 3,
-  "drawn": true
+  "drawn": true,
+  "baseRevision": "c9a75d7b735d538c258fe01b2825640a93631931",
+  "version": "0.1.1",
+  "writerRevision": "d740a04b11d80bc41390b19c40f806a5432a3a7a",
+  "translation": [
+    {
+      "id": "kit-codemirror",
+      "processes": 16,
+      "reader": 0,
+      "writer": 0
+    },
+    {
+      "id": "material-code",
+      "processes": 16,
+      "reader": 0,
+      "writer": 0
+    }
+  ]
 }
