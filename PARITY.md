@@ -4,12 +4,12 @@ How close these crates are to react-codemirror at commit `2ff088e`, counted by t
 
 ## Parity per package
 
-Ours of the original's, counted by the release command. Tests: the original's own test cases that run and pass as Rust tests. Exports: each export of the package's source found in the crates. Imports: the crate depends on what its package.json names. Functions: the original's functions with a Rust function. Files: the original's source files, and the Rust modules they are written into today.
+Ours of the original's, counted by the release command. Tests: the original's own test cases that run and pass as Rust tests. Exports: each export of the package's source found in the crates. Imports: the crate depends on what its package.json names. Functions: the original's functions with a Rust function. Files: the original's source files, and the Rust modules they are written into today. Model types: the parameters, results and locals of the package's own functions that the model types (annotations and the TypeScript checker).
 
-| Package | Crate | Tests | Exports | Imports | Functions | Plain Rust types | Typed answers checked | Files |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match, 5 of 5 files | 16 of 16 | 0 of 6 | 0 of 0 | 5 files in 1 module |
-| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match, 5 of 5 files | 14 of 14 | 0 of 5 | 0 of 0 | 5 files in 1 module |
+| Package | Crate | Tests | Exports | Imports | Functions | Plain Rust types | Typed answers checked | Model types | Files |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match, 5 of 5 files | 16 of 16 | 0 of 6 | 0 of 0 | 66 of 95 | 5 files in 1 module |
+| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match, 5 of 5 files | 14 of 14 | 0 of 5 | 0 of 0 | 92 of 121 | 5 files in 1 module |
 
 ### Exports without plain Rust types, and why
 
