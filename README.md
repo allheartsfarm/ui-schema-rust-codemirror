@@ -1,8 +1,8 @@
 # ui-schema-rust-codemirror
 
-**Early version (0.4.0).** an unofficial Rust translation of UI Schema's code editor widgets: bemit's [react-codemirror](https://github.com/ui-schema/react-codemirror) packages (commit `2ff088e`) translated to Rust by a pipeline (source -> BPMN step models -> Rust), not by hand, and drawn with [egui](https://github.com/emilk/egui). This is **not** an official UI Schema release and is not endorsed by its author.
+**Early version (0.4.1).** an unofficial Rust translation of UI Schema's code editor widgets: bemit's [react-codemirror](https://github.com/ui-schema/react-codemirror) packages (commit `2ff088e`) translated to Rust by a pipeline (source -> BPMN step models -> Rust), not by hand, and drawn with [egui](https://github.com/emilk/egui). This is **not** an official UI Schema release and is not endorsed by its author.
 
-They build on [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust) 0.4.0: the translated UI Schema engine and Material widgets, and the runtime the translated code runs on.
+They build on [ui-schema-rust](https://github.com/allheartsfarm/ui-schema-rust) 0.4.1: the translated UI Schema engine and Material widgets, and the runtime the translated code runs on.
 
 ## Crates
 
@@ -18,9 +18,9 @@ No JavaScript is left in them: every crate is Rust only.
 
 ```toml
 [dependencies]
-ui-schema-rust-kit-codemirror = "0.4.0"
-ui-schema-rust-material-code = "0.4.0"
-ui-schema-rust-runtime = { version = "0.4.0", features = ["material3", "code-editor"] }
+ui-schema-rust-kit-codemirror = "0.4.1"
+ui-schema-rust-material-code = "0.4.1"
+ui-schema-rust-runtime = { version = "0.4.1", features = ["material3", "code-editor"] }
 ```
 
 `WidgetCode` and `WidgetCodeSelectable` (material-code) take the `CodeMirror` component an app passes, as in the original; `ui-schema-rust-codemirror-demo` binds them as react-codemirror's demo does (`Code` and `CodeSelectable` widgets, JSON, JavaScript, CSS and HTML). Run its demo window with:

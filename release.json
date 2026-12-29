@@ -112,7 +112,7 @@
   "set": "ui-schema-rust-codemirror",
   "name": "ui-schema-rust-codemirror",
   "pin": "2ff088e",
-  "base": "ui-schema-rust 0.4.0",
+  "base": "ui-schema-rust 0.4.1",
   "out": "oss/ui-schema-rust-codemirror",
   "crates": [
     "ui-schema-rust-kit-codemirror",
