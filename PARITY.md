@@ -8,8 +8,8 @@ Ours of the original's, counted by the release command. Tests: the original's ow
 
 | Package | Crate | Tests | Exports | Imports | Functions | Plain Rust types | Typed answers checked | Model types | Files |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match, 5 of 5 files | 16 of 16 | 0 of 6 | 0 of 0 | 66 of 95 | 5 files in 1 module |
-| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match, 5 of 5 files | 14 of 14 | 0 of 5 | 0 of 0 | 92 of 121 | 5 files in 1 module |
+| `@ui-schema/kit-codemirror` | `ui-schema-rust-kit-codemirror` | 0 of 0 | 6 of 6 | match, 5 of 5 files | 16 of 16 | 0 of 6 | 0 of 0 | 57 of 89 | 5 files in 1 module |
+| `@ui-schema/material-code` | `ui-schema-rust-material-code` | 0 of 0 | 5 of 5 | match, 5 of 5 files | 14 of 14 | 0 of 5 | 0 of 0 | 73 of 111 | 5 files in 1 module |
 
 ### Exports without plain Rust types, and why
 

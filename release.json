@@ -34,8 +34,8 @@
         }
       },
       "modelTypes": {
-        "ours": 66,
-        "of": 95
+        "ours": 57,
+        "of": 89
       },
       "moduleImports": {
         "ours": 5,
@@ -88,8 +88,8 @@
         }
       },
       "modelTypes": {
-        "ours": 92,
-        "of": 121
+        "ours": 73,
+        "of": 111
       },
       "moduleImports": {
         "ours": 5,
@@ -112,7 +112,7 @@
   "set": "ui-schema-rust-codemirror",
   "name": "ui-schema-rust-codemirror",
   "pin": "2ff088e",
-  "base": "ui-schema-rust 0.3.1",
+  "base": "ui-schema-rust 0.4.0",
   "out": "oss/ui-schema-rust-codemirror",
   "crates": [
     "ui-schema-rust-kit-codemirror",
